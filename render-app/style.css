@@ -256,6 +256,10 @@ h1 em, .content-section h2 em { color: var(--green); font-family: "Noto Sans JP"
 .faq-section details[open] summary::after { content: "−"; }
 .faq-section details p { max-width: 660px; margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 input, .admin-form textarea { border-color: #dcded5; border-radius: 9px; background: #fffefa; }
+.admin-user-section { max-width: 650px; margin-block: 30px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #f1f2eb; }
+.admin-user-section h3 { margin-bottom: 6px; }
+.admin-user-section > p { color: var(--muted); font-size: 12px; }
+.admin-user-section .admin-form { background: var(--white); }
 #natija { background: #ecefe8; }
 footer { border-color: var(--line); }
 

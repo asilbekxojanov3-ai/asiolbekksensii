@@ -242,6 +242,10 @@ h1 em, .content-section h2 em { color: var(--green); font-family: "Noto Sans JP"
 .panel { border: 1px solid var(--line); border-radius: 15px 15px 42px 15px; background: var(--white); }
 .panel h2 { font-size: 18px; }
 .progress-panel progress { accent-color: var(--green); }
+.daily-goal { margin-top: 17px; padding: 13px 15px 8px; border-radius: 12px; background: #f4f3ed; }
+.daily-goal > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+.daily-goal strong { color: var(--green); font-size: 11px; }
+.daily-goal progress { margin-block: 9px 4px; }
 .lesson-card { border-radius: 12px 12px 30px 12px; background: #f1f0e7; }
 .content-section article { border-color: var(--line); border-radius: 14px 14px 36px 14px; background: var(--white); }
 .faq-section { max-width: 850px; }

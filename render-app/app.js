@@ -2,6 +2,7 @@ const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 let currentUser = null;
 let lessons = [];
 let completedIds = new Set();
+let completedLessons = [];
 
 async function api(url, options = {}) {
   const response = await fetch(url, {
@@ -121,6 +122,7 @@ function lessonCard(lesson, admin = false) {
       try {
         await api("/api/progress", { method: "POST", body: JSON.stringify({ lessonId: Number(lesson.id) }) });
         completedIds.add(Number(lesson.id));
+        completedLessons.push({ lessonId: Number(lesson.id), completedAt: new Date().toISOString() });
         renderLessons();
         renderProfile();
       } catch (error) { window.alert(error.message); }
@@ -179,15 +181,43 @@ function renderProfile() {
     document.querySelector("#dashboard-completed").textContent = "0";
     document.querySelector("#dashboard-percent").textContent = "0%";
     document.querySelector("#dashboard-xp").textContent = "0";
+    document.querySelector("#today-goal-progress").value = 0;
+    document.querySelector("#today-goal-label").textContent = "0 / 3 dars";
     const achievements = document.querySelector("#profile-achievements");
     const item = document.createElement("li"); item.textContent = "Yutuqlaringiz saqlanishi uchun hisobingizga kiring.";
     achievements.replaceChildren(item);
     return;
   }
   const done = completedIds.size;
+  const dayKey = (date) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tashkent" }).format(date);
+  const shiftedDay = (key, amount) => {
+    const date = new Date(`${key}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + amount);
+    return date.toISOString().slice(0, 10);
+  };
+  const activityDays = new Set(completedLessons.map((item) => {
+    const timestamp = String(item.completedAt || "").replace(" ", "T");
+    const date = new Date(/[zZ]|[+-]\d{2}:?\d{2}$/.test(timestamp) ? timestamp : `${timestamp}Z`);
+    return Number.isNaN(date.getTime()) ? "" : dayKey(date);
+  }).filter(Boolean));
+  const today = dayKey(new Date());
+  const todayCount = completedLessons.filter((item) => {
+    const timestamp = String(item.completedAt || "").replace(" ", "T");
+    const date = new Date(/[zZ]|[+-]\d{2}:?\d{2}$/.test(timestamp) ? timestamp : `${timestamp}Z`);
+    return !Number.isNaN(date.getTime()) && dayKey(date) === today;
+  }).length;
+  let streak = 0;
+  let streakDate = activityDays.has(today) ? today : shiftedDay(today, -1);
+  while (activityDays.has(streakDate)) {
+    streak += 1;
+    streakDate = shiftedDay(streakDate, -1);
+  }
+  const dailyGoal = 3;
+  document.querySelector("#today-goal-progress").value = Math.min(todayCount, dailyGoal);
+  document.querySelector("#today-goal-label").textContent = `${Math.min(todayCount, dailyGoal)} / ${dailyGoal} dars`;
   const selectedLevel = LEVELS.find((level) => lessons.some((lesson) => lesson.level === level && !completedIds.has(Number(lesson.id)))) || "N1";
   const d = document.createElement("dl");
-  const entries = [["Ism", currentUser.name], ["Email", currentUser.email], ["Joriy JLPT darajasi", selectedLevel], ["Tugallangan darslar", String(done)], ["XP", String(done * 10)], ["Saqlanish joyi", "Hisobingiz · server bazasi"]];
+  const entries = [["Ism", currentUser.name], ["Email", currentUser.email], ["Joriy JLPT darajasi", selectedLevel], ["Tugallangan darslar", String(done)], ["XP", String(done * 10)], ["Bugungi darslar", `${todayCount} / ${dailyGoal}`], ["Kunlik ketma-ketlik", `${streak} kun`], ["Saqlanish joyi", "Hisobingiz · server bazasi"]];
   for (const [label, value] of entries) {
     const dt = document.createElement("dt"); dt.textContent = label;
     const dd = document.createElement("dd"); dd.textContent = value;
@@ -204,6 +234,7 @@ function renderProfile() {
   if (done >= 1) badges.push("Birinchi qadam — birinchi darsni tugatdingiz.");
   if (done >= 5) badges.push("Muntazam o‘quvchi — 5 ta darsni yakunladingiz.");
   if (done >= 10) badges.push("Bilim izlovchi — 10 ta darsni yakunladingiz.");
+  if (streak >= 3) badges.push(`Izchil o‘quvchi — ${streak} kun ketma-ket mashq qildingiz.`);
   if (!badges.length) badges.push("Birinchi darsingizni tugatganingizdan keyin yutuqlar shu yerda ko‘rinadi.");
   achievements.replaceChildren(...badges.map((badge) => { const item = document.createElement("li"); item.textContent = badge; return item; }));
 }
@@ -215,8 +246,9 @@ async function refreshSession() {
     if (user) {
       const result = await api("/api/progress");
       completedIds = new Set(result.lessons.map((item) => Number(item.lessonId)));
-    } else completedIds = new Set();
-  } catch { currentUser = null; completedIds = new Set(); }
+      completedLessons = result.lessons;
+    } else { completedIds = new Set(); completedLessons = []; }
+  } catch { currentUser = null; completedIds = new Set(); completedLessons = []; }
   renderLessons();
   renderProfile();
   renderAdmin();
@@ -282,6 +314,7 @@ async function logoutUser() {
   try { await api("/api/logout", { method: "POST", body: "{}" }); } catch { /* session may already have expired */ }
   currentUser = null;
   completedIds = new Set();
+  completedLessons = [];
   await refreshSession();
 }
 document.querySelector("#logout-button")?.addEventListener("click", logoutUser);

@@ -320,6 +320,25 @@ async function logoutUser() {
 document.querySelector("#logout-button")?.addEventListener("click", logoutUser);
 
 const lessonForm = document.querySelector("#lesson-form");
+const adminUserForm = document.querySelector("#admin-user-form");
+adminUserForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const data = new FormData(adminUserForm);
+  const message = document.querySelector("#admin-user-message");
+  const details = {
+    name: String(data.get("name") || "").trim(),
+    username: String(data.get("username") || "").trim(),
+    email: String(data.get("email") || "").trim(),
+    password: String(data.get("password") || ""),
+  };
+  try {
+    const result = await api("/api/admin/users", { method: "POST", body: JSON.stringify(details) });
+    message.textContent = `${result.user.name} uchun admin akkaunti yaratildi (${result.user.email}).`;
+    adminUserForm.reset();
+    await renderAdmin();
+  } catch (error) { message.textContent = error.message; }
+});
+
 lessonForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(lessonForm);

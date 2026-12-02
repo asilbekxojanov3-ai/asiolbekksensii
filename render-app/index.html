@@ -247,6 +247,19 @@
       <h2 id="admin-sarlavha">Darslarni boshqarish</h2>
       <p>Administrator hisobi bilan kirganda dars qo‘shish, tahrirlash va o‘chirish mumkin.</p>
       <p id="admin-stats" class="admin-stats" aria-live="polite"></p>
+      <section class="admin-user-section" aria-labelledby="admin-user-title">
+        <h3 id="admin-user-title">Yangi administrator qo‘shish</h3>
+        <p>Yangi admin uchun alohida akkaunt oching. Parol kamida 12 belgidan iborat bo‘lsin.</p>
+        <form id="admin-user-form" class="admin-form">
+          <p><label for="new-admin-name">To‘liq ism</label><input id="new-admin-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required></p>
+          <p><label for="new-admin-username">Foydalanuvchi nomi</label><input id="new-admin-username" name="username" type="text" autocomplete="username" pattern="[A-Za-z0-9_-]{3,24}" minlength="3" maxlength="24" required></p>
+          <p><label for="new-admin-email">Email</label><input id="new-admin-email" name="email" type="email" autocomplete="email" maxlength="254" required></p>
+          <p><label for="new-admin-password">Vaqtinchalik parol (kamida 12 belgi)</label><input id="new-admin-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></p>
+          <button type="submit">Admin akkauntini yaratish</button>
+          <p id="admin-user-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+      <hr>
       <form id="lesson-form" class="admin-form">
         <input type="hidden" name="id">
         <p><label for="lesson-level">JLPT darajasi</label><select id="lesson-level" name="level" required><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></p>

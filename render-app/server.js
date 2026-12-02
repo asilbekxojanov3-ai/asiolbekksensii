@@ -227,6 +227,25 @@ const server = http.createServer(async (request, response) => {
         return send(response, 200, { ok: true });
       }
       if (!user.is_admin) return send(response, 403, { error: "Bu amal uchun administrator huquqi kerak." });
+      if (method === "POST" && url.pathname === "/api/admin/users") {
+        const body = await readBody(request);
+        const name = String(body.name || "").trim();
+        const username = String(body.username || "").trim();
+        const email = String(body.email || "").trim().toLowerCase();
+        const password = String(body.password || "");
+        if (name.length < 2 || name.length > 80 || !/^[\p{L}\p{N}_-]{3,24}$/u.test(username) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || password.length < 12 || password.length > 200) {
+          return send(response, 400, { error: "Ma’lumotlarni tekshiring. Admin paroli kamida 12 belgidan iborat bo‘lsin." });
+        }
+        const salt = crypto.randomBytes(16).toString("hex");
+        const hash = await scrypt(password, salt, 64);
+        try {
+          const result = database.prepare("INSERT INTO users(name,username,email,password_salt,password_hash,is_admin) VALUES(?,?,?,?,?,1)")
+            .run(name, username, email, salt, hash.toString("hex"));
+          return send(response, 201, { user: { id: Number(result.lastInsertRowid), name, username, email, isAdmin: true } });
+        } catch {
+          return send(response, 409, { error: "Bu email yoki username allaqachon ishlatilgan." });
+        }
+      }
       if (method === "POST" && url.pathname === "/api/lessons") {
         const body = await readBody(request);
         if (!validLesson(body)) return send(response, 400, { error: "Dars ma’lumotlarini tekshiring." });

@@ -28,6 +28,11 @@ nav ul { display: flex; gap: 19px; align-items: center; margin: 0; padding: 0; l
 nav a, .login-link { color: #51534e; font-size: 12px; transition: color .2s; }
 nav a:hover, .login-link:hover { color: var(--ink); }
 .header-actions { display: flex; align-items: center; gap: 19px; white-space: nowrap; }
+.theme-toggle { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 56px; min-height: 32px !important; padding: 3px !important; border: 1px solid var(--line) !important; border-radius: 999px !important; background: #ebe9e2 !important; color: #687067 !important; }
+.theme-toggle span { z-index: 1; display: grid; place-items: center; width: 23px; height: 23px; font-size: 14px; line-height: 1; }
+.theme-toggle i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--white); box-shadow: 0 1px 4px #202a2524; transition: transform .2s ease; }
+.theme-toggle[aria-pressed="true"] i { transform: translateX(24px); }
+.theme-toggle:focus-visible { outline: 3px solid #8ba994; outline-offset: 3px; }
 .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 0 21px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-2px); }
 .button-dark { color: #fff; background: var(--ink); }
@@ -148,6 +153,57 @@ footer p { margin: 0; }
   .content-section article { padding: 17px; }
   footer { flex-direction: column; padding-inline: 16px; }
 }
+
+/* Accessible day and night appearance, saved on this device. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf1ed;
+  --muted: #aab3ac;
+  --paper: #151a18;
+  --white: #202724;
+  --line: #343d38;
+  --accent: #e6aa78;
+  --green: #a7c7ae;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .site-header { background-color: var(--paper); color: var(--ink); }
+html[data-theme="dark"] .site-header { border-color: var(--line); background-color: #151a18ed; }
+html[data-theme="dark"] nav a,
+html[data-theme="dark"] .login-link,
+html[data-theme="dark"] .library-card summary,
+html[data-theme="dark"] .progress-panel ul { color: #c2cac4; }
+html[data-theme="dark"] .button-dark { color: #152019; background: #a7c7ae; }
+html[data-theme="dark"] .button-dark:hover { background: #c0d9c4; }
+html[data-theme="dark"] .hero-art { background: #29362e; }
+html[data-theme="dark"] .hero-art::before { border-color: #d2e4d533; }
+html[data-theme="dark"] .hero-kanji { color: #d1e3d3; }
+html[data-theme="dark"] .hero-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .library-card,
+html[data-theme="dark"] .admin-form,
+html[data-theme="dark"] .admin-user-section .admin-form,
+html[data-theme="dark"] .path-card,
+html[data-theme="dark"] .feature-grid article,
+html[data-theme="dark"] .content-section article,
+html[data-theme="dark"] .course-level-tabs a,
+html[data-theme="dark"] .course-section > ul li a { border-color: var(--line); background: var(--white); color: var(--ink); }
+html[data-theme="dark"] .level-card,
+html[data-theme="dark"] .level-card:nth-child(2n),
+html[data-theme="dark"] .level-card:nth-child(3n) { border-color: var(--line); background: #202724; color: var(--ink); }
+html[data-theme="dark"] .level-card:nth-child(2n) { background: #242b27; }
+html[data-theme="dark"] .level-card:nth-child(3n) { background: #2b2925; }
+html[data-theme="dark"] .paths-section,
+html[data-theme="dark"] .admin-user-section { background: #1a201d; }
+html[data-theme="dark"] .daily-goal,
+html[data-theme="dark"] .lesson-card,
+html[data-theme="dark"] #natija { background: #29312c; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .admin-form textarea { border-color: var(--line); background: #171d1a; color: var(--ink); }
+html[data-theme="dark"] .theme-toggle { border-color: #414b45 !important; background: #303833 !important; color: #d0d8d1 !important; }
+html[data-theme="dark"] .theme-toggle i { background: #f0f2ed; }
+html[data-theme="dark"] .site-header nav { background: var(--paper); }
+html[data-theme="dark"] footer { border-color: var(--line); color: var(--muted); }
 @media (min-width: 681px) and (max-width: 920px) {
   .lesson-grid, .admin-list { grid-template-columns: repeat(2, 1fr); }
 }

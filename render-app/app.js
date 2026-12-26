@@ -17,6 +17,30 @@ async function api(url, options = {}) {
 
 const menuButton = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector("#main-nav");
+const themeToggle = document.querySelector(".theme-toggle");
+const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+
+function applyTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeToggle?.setAttribute("aria-pressed", String(dark));
+  themeToggle?.setAttribute("aria-label", dark ? "Yorug‘ rejimni yoqish" : "Qorong‘i rejimni yoqish");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#151a18" : "#f7f5ef");
+}
+
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("asilbek-sensei-theme"); } catch {}
+applyTheme(savedTheme === "dark" || savedTheme === "light" ? savedTheme : systemTheme?.matches ? "dark" : "light");
+themeToggle?.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+  try { localStorage.setItem("asilbek-sensei-theme", nextTheme); } catch {}
+});
+systemTheme?.addEventListener?.("change", (event) => {
+  let hasSavedTheme = false;
+  try { hasSavedTheme = Boolean(localStorage.getItem("asilbek-sensei-theme")); } catch {}
+  if (!hasSavedTheme) applyTheme(event.matches ? "dark" : "light");
+});
 
 // Har bir katta bo‘limni alohida sahifa ko‘rinishida ochamiz. URL hash bo‘lgani uchun
 // o‘quvchi sahifani yangilasa ham tanlagan bo‘limi ochiq qoladi.

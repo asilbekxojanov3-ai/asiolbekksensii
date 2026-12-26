@@ -21,7 +21,7 @@ const mainNav = document.querySelector("#main-nav");
 // Har bir katta bo‘limni alohida sahifa ko‘rinishida ochamiz. URL hash bo‘lgani uchun
 // o‘quvchi sahifani yangilasa ham tanlagan bo‘limi ochiq qoladi.
 const pageForId = {
-  "bosh-sahifa": "home", kurslar: "courses", n5: "courses", n4: "courses", n3: "courses", n2: "courses", n1: "courses",
+  "bosh-sahifa": "home", kurslar: "courses", n5: "lessons", n4: "lessons", n3: "lessons", n2: "lessons", n1: "lessons",
   yonalishlar: "learning", uslub: "home", "qanday-boshlash": "getting-started", darslar: "lessons",
   yozuvlar: "alphabet", kanji: "kanji", lugat: "vocabulary", grammatika: "grammar",
   tinglash: "listening", oqish: "reading", mashq: "quiz", savollar: "faq", profil: "profile",
@@ -38,6 +38,12 @@ pageNodes.forEach((node) => {
 function showPageFromHash() {
   const hash = decodeURIComponent(location.hash.slice(1)) || "bosh-sahifa";
   let page = pageForId[hash] || "home";
+  const levelRoute = /^n[1-5]$/i.test(hash);
+  if (levelRoute || hash === "darslar") {
+    document.querySelector("#level-filter").value = levelRoute ? hash.toUpperCase() : "all";
+    document.querySelector("#type-filter").value = "all";
+    renderLessons();
+  }
   if (page === "admin" && !currentUser?.isAdmin) page = "login";
   pageNodes.forEach((node) => { node.hidden = node.dataset.view !== page; });
   document.querySelectorAll("#main-nav a").forEach((link) => {
@@ -137,6 +143,10 @@ function renderLessons() {
   if (!list) return;
   const level = document.querySelector("#level-filter").value;
   const type = document.querySelector("#type-filter").value;
+  document.querySelector("#darslar-title").textContent = level === "all" ? "Dars kutubxonasi" : level + " darslari";
+  document.querySelector("#darslar-description").textContent = level === "all"
+    ? "Daraja va yo‘nalish bo‘yicha tanlang, o‘zingizga mos darsdan boshlang."
+    : level + " bosqichidagi darslar. Mavzuni tanlab, o‘qishni o‘z sur’atingizda davom ettiring.";
   const filtered = lessons.filter((lesson) => (level === "all" || lesson.level === level) && (type === "all" || lesson.type === type));
   list.replaceChildren();
   if (!filtered.length) {

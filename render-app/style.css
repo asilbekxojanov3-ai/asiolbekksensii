@@ -209,9 +209,16 @@ h1 em, .content-section h2 em { color: var(--green); font-family: "Noto Sans JP"
 .level-card { min-height: 190px; padding: 18px 16px; border: 1px solid #e4e1d8; border-radius: 14px 14px 35px 14px; background: var(--white); }
 .level-card:nth-child(2n) { background: #f0f1e8; }
 .level-card:nth-child(3n) { background: #f3eee4; }
+.level-card { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.level-card:focus-visible { outline: 3px solid #31584b; outline-offset: 3px; }
+.level-card .level-index { color: #81877d; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.level-card .level-japanese { display: block; min-height: 33px; margin-top: 24px; color: var(--green); font: 500 19px/1.4 "Noto Sans JP", sans-serif; letter-spacing: -.04em; }
+.level-card h3 { margin: 10px 0 5px; font-size: 22px; letter-spacing: -.04em; }
+.level-card h3 span { margin-left: 3px; color: #75796f; font-size: 11px; font-weight: 500; letter-spacing: 0; }
+.level-card p { min-height: 38px; margin: 0; color: #72766e; font-size: 11px; line-height: 1.6; }
+.level-card .level-open { display: flex; justify-content: space-between; align-items: center; gap: 7px; margin-top: auto; padding-top: 16px; color: var(--green); font-size: 10px; }
+.level-open i { font-size: 14px; font-style: normal; }
 .level-card > span { color: #898b7f; font-size: 8px; letter-spacing: .13em; }
-.level-card h3 { margin-top: 35px; font-size: 16px; letter-spacing: -.04em; }
-.level-card p { color: #72766e; font-size: 11px; line-height: 1.55; }
 .course-section > h3 { display: inline-block; margin: 16px 8px 0 0; font-size: 13px; }
 .course-section > ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 9px 0 22px; padding: 0; list-style: none; }
 .course-section > ul li a { display: block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fffefa; color: var(--green); font-size: 11px; }
@@ -294,8 +301,9 @@ main > [data-view] { min-height: 55vh; }
   .proof-strip > div:nth-child(3) { padding-left: 0; }
   .proof-strip strong { font-size: 18px; }
   .level-grid { grid-template-columns: 1fr 1fr; }
-  .level-card { min-height: 150px; }
-  .level-card h3 { margin-top: 24px; }
+  .level-card { min-height: 205px; padding: 15px 13px; }
+  .level-card .level-japanese { margin-top: 19px; font-size: 16px; }
+  .level-card h3 { font-size: 19px; }
   .path-grid, .feature-grid { grid-template-columns: 1fr; }
   .steps-grid { grid-template-columns: 1fr 1fr; gap: 7px 12px; }
   .steps-grid article { min-height: 145px; }

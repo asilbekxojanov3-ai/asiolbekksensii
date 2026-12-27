@@ -47,6 +47,12 @@ h1, h2, h3, p { margin-top: 0; }
 h1 { max-width: 570px; margin-block: 22px; font-size: clamp(40px, 5vw, 64px); font-weight: 500; letter-spacing: -.065em; line-height: 1.08; }
 .hero-desc { max-width: 450px; color: var(--muted); font-size: 16px; }
 .hero-actions { display: flex; align-items: center; gap: 24px; margin: 30px 0 27px; }
+.hero-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+.hero-shortcuts a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 12px 5px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font-size: 11px; font-weight: 600; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.hero-shortcuts a:hover { transform: translateY(-2px); border-color: #a7b8a7; box-shadow: 0 8px 18px #233c2c12; }
+.hero-shortcuts a:focus-visible { outline: 3px solid #8ba994; outline-offset: 2px; }
+.hero-shortcuts span { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: #e9eee5; color: var(--green); font: 14px "Noto Sans JP", sans-serif; }
+.hero-shortcuts a:nth-child(2) span, .hero-shortcuts a:nth-child(4) span { background: #f6eadf; color: #925a38; }
 .text-link { font-size: 13px; font-weight: 600; }
 .text-link span { padding-left: 5px; }
 .social-proof { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; }
@@ -259,6 +265,10 @@ html[data-theme="dark"] button.theme-toggle {
   background: #303833 !important;
   color: #d0d8d1 !important;
 }
+html[data-theme="dark"] .hero-shortcuts a { border-color: var(--line); background: #202724; color: var(--ink); }
+html[data-theme="dark"] .hero-shortcuts span { background: #334239; color: #d2e6d5; }
+html[data-theme="dark"] .hero-shortcuts a:nth-child(2) span,
+html[data-theme="dark"] .hero-shortcuts a:nth-child(4) span { background: #45352b; color: #f0bd91; }
 html[data-theme="dark"] table {
   border: 1px solid #3b4640;
   background: #202724;
@@ -311,7 +321,7 @@ nav a { font-size: 12px; }
 h1 { max-width: 590px; margin-block: 22px; font-size: clamp(46px, 5.6vw, 72px); font-weight: 500; letter-spacing: -.075em; line-height: 1.02; }
 h1 em, .content-section h2 em { color: var(--green); font-family: "Noto Sans JP", "DM Sans", sans-serif; font-style: normal; }
 .hero-desc { max-width: 465px; color: #70776f; font-size: 15px; line-height: 1.85; }
-.hero-art { min-height: 400px; border-radius: 28px 28px 100px 28px; background: #dce4d8; }
+.hero-art { min-height: 400px; border-radius: 28px 28px 100px 28px; background: #dce4d8; background-image: radial-gradient(circle at 50% 50%, #f6f0e3 0 1px, transparent 1.5px); background-size: 25px 25px; }
 .hero-art::before { position: absolute; inset: 18px; border: 1px solid #31584b24; border-radius: 20px 20px 80px 20px; content: ""; }
 .hero-orbit { position: absolute; border: 1px solid #56725f33; border-radius: 50%; }
 .orbit-one { width: 330px; height: 330px; }

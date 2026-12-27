@@ -42,6 +42,25 @@ systemTheme?.addEventListener?.("change", (event) => {
   if (!hasSavedTheme) applyTheme(event.matches ? "dark" : "light");
 });
 
+// Sichqoncha bilan yurganda asosiy kartalar juda yengil 3D qiyalik oladi.
+if (window.matchMedia?.("(hover: hover) and (pointer: fine)").matches && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".hero-art, .level-card, .path-card, .feature-grid article").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const box = card.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      card.style.setProperty("--tilt-x", `${(-y * 5).toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${(x * 6).toFixed(2)}deg`);
+      card.classList.add("tilt-active");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("tilt-active");
+      card.style.removeProperty("--tilt-x");
+      card.style.removeProperty("--tilt-y");
+    });
+  });
+}
+
 // Har bir katta bo‘limni alohida sahifa ko‘rinishida ochamiz. URL hash bo‘lgani uchun
 // o‘quvchi sahifani yangilasa ham tanlagan bo‘limi ochiq qoladi.
 const pageForId = {

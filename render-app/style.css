@@ -204,6 +204,61 @@ html[data-theme="dark"] .theme-toggle { border-color: #414b45 !important; backgr
 html[data-theme="dark"] .theme-toggle i { background: #f0f2ed; }
 html[data-theme="dark"] .site-header nav { background: var(--paper); }
 html[data-theme="dark"] footer { border-color: var(--line); color: var(--muted); }
+
+/* A restrained depth effect gives the learning cards a little more life. */
+.hero-art, .level-card, .path-card, .feature-grid article {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hero-art.tilt-active, .level-card.tilt-active, .path-card.tilt-active, .feature-grid article.tilt-active {
+  transform: perspective(850px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px);
+  box-shadow: 0 20px 42px #1b30201c;
+}
+.hero-art { isolation: isolate; }
+.hero-orbit { transform: translateZ(-10px); }
+.hero-kanji { transform: translateZ(24px); text-shadow: 0 14px 22px #31584b18; }
+.hero-card { transform: translateZ(42px) rotate(-3deg); }
+.hero-sticker { transform: translateZ(30px) rotate(-8deg); }
+.hero-float {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  border: 1px solid #ffffffb0;
+  border-radius: 17px;
+  background: #fffefaE8;
+  box-shadow: 0 13px 28px #263d2b20;
+  color: var(--green);
+  font: 25px "Noto Sans JP", sans-serif;
+}
+.float-hiragana { top: 20%; right: 14%; transform: translateZ(56px) rotate(8deg); }
+.float-katakana { bottom: 22%; left: 11%; transform: translateZ(34px) rotate(-9deg); }
+.float-kanji { top: 27%; left: 12%; width: 42px; height: 42px; border-radius: 13px; font-size: 19px; transform: translateZ(18px) rotate(-5deg); }
+.level-card, .path-card, .feature-grid article { transition: transform .25s ease, box-shadow .25s ease, border-color .2s ease; }
+html[data-theme="dark"] .hero-float { border-color: #4b5a50; background: #28312bE8; color: #d2e6d5; }
+@media (max-width: 680px) {
+  .hero-float { width: 44px; height: 44px; border-radius: 14px; font-size: 21px; }
+  .float-hiragana { top: 16%; right: 12%; }
+  .float-katakana { bottom: 23%; left: 8%; }
+  .float-kanji { top: 26%; left: 9%; width: 36px; height: 36px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art, .level-card, .path-card, .feature-grid article { will-change: auto; }
+}
+button.theme-toggle {
+  min-height: 32px !important;
+  padding: 3px !important;
+  border: 1px solid var(--line) !important;
+  background: #ebe9e2 !important;
+  color: #687067 !important;
+}
+html[data-theme="dark"] button.theme-toggle {
+  border-color: #414b45 !important;
+  background: #303833 !important;
+  color: #d0d8d1 !important;
+}
 @media (min-width: 681px) and (max-width: 920px) {
   .lesson-grid, .admin-list { grid-template-columns: repeat(2, 1fr); }
 }

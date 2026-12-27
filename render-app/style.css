@@ -289,6 +289,31 @@ html[data-theme="dark"] td[lang="ja"] {
 html[data-theme="dark"] td, html[data-theme="dark"] th {
   border-color: #3b4640;
 }
+.video-player { width: min(100%, 850px); margin: 24px 0 34px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--white); box-shadow: 0 16px 40px #202a2510; }
+.video-screen { position: relative; display: flex; min-height: 365px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: clamp(20px, 4vw, 34px); background: radial-gradient(circle at 50% 45%, #ffffff12 0 1px, transparent 1.5px), linear-gradient(140deg, #234638, #172820 75%); background-size: 22px 22px, auto; color: #f5f5ec; }
+.video-screen::after { position: absolute; top: -100px; right: -80px; width: 280px; height: 280px; border: 1px solid #d7ebd52b; border-radius: 50%; box-shadow: 0 0 0 30px #d7ebd510, 0 0 0 62px #d7ebd508; content: ""; pointer-events: none; }
+.video-topline { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 12px; color: #c2d6c4; font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.video-stage { position: relative; z-index: 1; width: min(100%, 620px); margin: 20px auto; text-align: center; opacity: .65; transform: translateY(8px) scale(.985); transition: opacity .3s ease, transform .3s ease; }
+.video-stage.scene-in { opacity: 1; transform: translateY(0) scale(1); }
+.video-japanese { margin: 0; color: #f5f4e9; font: 500 clamp(38px, 7vw, 72px)/1.2 "Noto Sans JP", sans-serif; letter-spacing: -.06em; text-shadow: 0 8px 30px #07140d88; }
+.video-romaji { margin: 8px 0 22px; color: #bdcfbb; font-size: 12px; letter-spacing: .12em; }
+.video-stage h3 { margin: 0 0 7px; color: #fff; font-size: clamp(19px, 3vw, 25px); letter-spacing: -.03em; }
+.video-stage > p:last-child { max-width: 520px; margin: 0 auto; color: #d4ded2; font-size: 13px; line-height: 1.7; }
+.video-progress { position: relative; z-index: 1; height: 4px; overflow: hidden; border-radius: 999px; background: #ffffff35; }
+.video-progress span { display: block; width: 20%; height: 100%; border-radius: inherit; background: #eab384; transition: width .45s ease; }
+.video-controls { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 20px 7px; }
+.video-controls button { min-width: 44px; }
+.video-controls #video-play { min-width: 175px; background: var(--green); color: #fff; }
+.video-note { margin: 5px 20px 16px; color: var(--muted); font-size: 10px; text-align: center; }
+html[data-theme="dark"] .video-player { border-color: #35423a; background: #202724; box-shadow: 0 18px 45px #0003; }
+html[data-theme="dark"] .video-controls #video-play { background: #a7c7ae; color: #152019; }
+@media (max-width: 680px) {
+  .hero-shortcuts { gap: 6px; margin-top: 20px; }
+  .hero-shortcuts a { font-size: 10px; }
+  .video-screen { min-height: 320px; }
+  .video-controls { gap: 7px; padding-inline: 10px; }
+  .video-controls #video-play { min-width: 145px; }
+}
 @media (min-width: 681px) and (max-width: 920px) {
   .lesson-grid, .admin-list { grid-template-columns: repeat(2, 1fr); }
 }

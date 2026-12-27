@@ -101,6 +101,63 @@ function showPageFromHash() {
 window.addEventListener("hashchange", showPageFromHash);
 showPageFromHash();
 
+const videoScenes = [
+  { japanese: "は と です", romaji: "wa · desu", title: "Birinchi grammatik qolip", description: "Tanishish uchun sodda va muloyim gap tuzamiz." },
+  { japanese: "わたし は", romaji: "watashi wa", title: "は — gap mavzusi", description: "は mavzuni ko‘rsatadi. Bu yerda u “men” haqida gap ketayotganini bildiradi." },
+  { japanese: "学生 です", romaji: "gakusei desu", title: "です — muloyim yakun", description: "です gapni muloyim tasdiq shaklida tugatadi: “...man” yoki “...dir”." },
+  { japanese: "わたしは学生です。", romaji: "watashi wa gakusei desu", title: "Qolipni birlashtiramiz", description: "わたしは学生です。 — Men talabaman. Qolip: A は B です。" },
+  { japanese: "わたしはアリです。", romaji: "watashi wa Ari desu", title: "Endi sizning navbatingiz", description: "Bu gap “Men Aliman” degani. Ismni o‘zingiznikiga almashtirib ko‘ring." },
+];
+const videoPlayer = document.querySelector("[data-video-player]");
+if (videoPlayer) {
+  let sceneIndex = 0;
+  let videoTimer = null;
+  const playButton = document.querySelector("#video-play");
+  const showVideoScene = (index, speak = false) => {
+    sceneIndex = Math.max(0, Math.min(videoScenes.length - 1, index));
+    const scene = videoScenes[sceneIndex];
+    const stage = videoPlayer.querySelector(".video-stage");
+    stage.classList.remove("scene-in");
+    document.querySelector("#video-japanese").textContent = scene.japanese;
+    document.querySelector("#video-romaji").textContent = scene.romaji;
+    document.querySelector("#video-title").textContent = scene.title;
+    document.querySelector("#video-description").textContent = scene.description;
+    document.querySelector("#video-scene-count").textContent = `${String(sceneIndex + 1).padStart(2, "0")} / ${String(videoScenes.length).padStart(2, "0")}`;
+    const progress = document.querySelector(".video-progress");
+    progress.setAttribute("aria-valuenow", String(sceneIndex + 1));
+    document.querySelector("#video-progress-fill").style.width = `${((sceneIndex + 1) / videoScenes.length) * 100}%`;
+    requestAnimationFrame(() => stage.classList.add("scene-in"));
+    if (speak && "speechSynthesis" in window) {
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(scene.japanese.replace(/[～・]/gu, " "));
+      utterance.lang = "ja-JP";
+      speechSynthesis.speak(utterance);
+    }
+  };
+  const stopVideo = () => {
+    window.clearInterval(videoTimer);
+    videoTimer = null;
+    playButton.textContent = sceneIndex === videoScenes.length - 1 ? "↺ Qayta ko‘rish" : "▶ Davom ettirish";
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  };
+  playButton.addEventListener("click", () => {
+    if (videoTimer) { stopVideo(); return; }
+    if (sceneIndex === videoScenes.length - 1) showVideoScene(0, true);
+    else showVideoScene(sceneIndex, true);
+    playButton.textContent = "Ⅱ Pauza";
+    videoTimer = window.setInterval(() => {
+      if (sceneIndex >= videoScenes.length - 1) { stopVideo(); return; }
+      showVideoScene(sceneIndex + 1, true);
+    }, 5000);
+  });
+  document.querySelector("#video-next").addEventListener("click", () => {
+    if (sceneIndex >= videoScenes.length - 1) stopVideo();
+    else showVideoScene(sceneIndex + 1, Boolean(videoTimer));
+  });
+  document.querySelector("#video-previous").addEventListener("click", () => showVideoScene(sceneIndex - 1, Boolean(videoTimer)));
+  window.addEventListener("hashchange", () => { if (videoTimer) stopVideo(); });
+}
+
 menuButton?.addEventListener("click", () => {
   const open = menuButton.getAttribute("aria-expanded") === "true";
   menuButton.setAttribute("aria-expanded", String(!open));

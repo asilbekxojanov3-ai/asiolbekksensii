@@ -259,6 +259,26 @@ html[data-theme="dark"] button.theme-toggle {
   background: #303833 !important;
   color: #d0d8d1 !important;
 }
+html[data-theme="dark"] table {
+  border: 1px solid #3b4640;
+  background: #202724;
+  color: #edf1ed;
+}
+html[data-theme="dark"] th {
+  background: #2b3530;
+  color: #edf1ed;
+}
+html[data-theme="dark"] td {
+  background: #202724;
+  color: #edf1ed;
+}
+html[data-theme="dark"] td[lang="ja"] {
+  color: #f4f7f3;
+  font-weight: 500;
+}
+html[data-theme="dark"] td, html[data-theme="dark"] th {
+  border-color: #3b4640;
+}
 @media (min-width: 681px) and (max-width: 920px) {
   .lesson-grid, .admin-list { grid-template-columns: repeat(2, 1fr); }
 }
